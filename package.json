@@ -1,6 +1,6 @@
 {
   "name": "@agentsverify/ai-sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Email verification tools for the Vercel AI SDK, plus a small CLI. Verify emails and lists, including catch-all addresses, with AgentsVerify.",
   "keywords": ["ai-sdk", "ai", "tools", "email verification", "email validation", "catch-all", "agents"],
   "homepage": "https://docs.agentsverify.dev/quickstart",

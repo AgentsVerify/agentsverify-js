@@ -51,7 +51,7 @@ export class AgentsVerify {
     const key = options.apiKey ?? process.env.AGENTS_VERIFY_API_KEY;
     if (!key) throw new Error("Set AGENTS_VERIFY_API_KEY or pass apiKey. Create a key at https://app.agentsverify.dev/dashboard/api-keys");
     this.key = key;
-    this.base = (options.baseUrl ?? "https://api.agentsverify.dev").replace(/\/$/, "");
+    this.base = (options.baseUrl ?? process.env.AGENTS_VERIFY_BASE_URL ?? "https://api.agentsverify.dev").replace(/\/$/, "");
     this.maxWaitMs = options.maxWaitMs ?? 60_000;
     this.http = options.fetch ?? fetch;
   }
@@ -99,9 +99,14 @@ export class AgentsVerify {
     return this.waitBulk(created.data.id);
   }
 
-  /** Reads a saved verification by id (no new checks, no credits). */
-  async get(id: string, kind: "single" | "bulk"): Promise<Verification> {
-    return kind === "single" ? this.waitSingle(id, 0) : this.waitBulk(id, 0);
+  /** Reads a saved verification by id (no new checks, no credits). Pass maxWaitMs to wait for unfinished work. */
+  async get(id: string, kind: "single" | "bulk", maxWaitMs = 0): Promise<Verification> {
+    return kind === "single" ? this.waitSingle(id, maxWaitMs) : this.waitBulk(id, maxWaitMs);
+  }
+
+  /** The configured wait, used by tools that read saved work. */
+  get defaultWaitMs(): number {
+    return this.maxWaitMs;
   }
 
   private async waitSingle(id: string, maxWaitMs = this.maxWaitMs): Promise<Verification> {

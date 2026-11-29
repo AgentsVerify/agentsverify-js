@@ -73,3 +73,22 @@ test("tools expose descriptions and input schemas", () => {
   assert.match(tools.verifyEmails.description, /catch-all/);
   assert.ok(tools.verifyEmails.inputSchema);
 });
+
+test("getVerification tool waits for unfinished work using the configured wait", async () => {
+  const { fetch, calls } = mock([
+    () => reply(200, { id: "b9", status: "processing" }, { "retry-after": "0.01" }),
+    () => reply(200, { id: "b9", status: "completed" }),
+    () => reply(200, { results: [{ input_index: 0, assessment: assessment("x@example.com") }], next_cursor: null }),
+  ]);
+  const tools = agentsVerifyTools({ apiKey: "k", fetch, maxWaitMs: 5000 });
+  const out = await tools.getVerification.execute({ id: "00000000-0000-4000-8000-000000000009", kind: "bulk" }, { toolCallId: "t", messages: [] });
+  assert.equal(out.complete, true);
+  assert.equal(calls.length, 3);
+});
+
+test("client.get without a wait returns the current state immediately", async () => {
+  const { fetch, calls } = mock([() => reply(200, { id: "b8", status: "processing" }, { "retry-after": "0.01" })]);
+  const out = await new AgentsVerify({ apiKey: "k", fetch }).get("b8", "bulk");
+  assert.equal(out.complete, false);
+  assert.equal(calls.length, 1);
+});

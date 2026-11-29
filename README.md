@@ -31,7 +31,7 @@ console.log(text);
 | Tool | What it does |
 | --- | --- |
 | `verifyEmails` | Verifies one address (single) or a list of up to 100,000 (one bulk job) and waits up to 60 s for results |
-| `getVerification` | Reads a saved verification by id; no new checks or credits |
+| `getVerification` | Reads a saved verification by id and waits for unfinished work; no new checks or credits |
 | `getCredits` | Reads the available credit balance |
 
 Import them one by one with `verifyEmails()`, `getVerification()` and `getCredits()`. Options: `apiKey`, `baseUrl`, `maxWaitMs`.
@@ -46,13 +46,14 @@ const verification = await client.verify(["ana@example.com", "sales@example.org"
 console.log(verification.summary); // { valid, invalid, catch_all, unknown }
 ```
 
-Creation requests carry a UUID `Idempotency-Key`; `429` and `503` responses are retried after `Retry-After` with the same key, so a retry never starts a second, charged check. When `complete` is `false`, read the saved id later with `client.get(id, kind)`.
+Creation requests carry a UUID `Idempotency-Key`; `429` and `503` responses are retried after `Retry-After` with the same key, so a retry never starts a second, charged check. When `complete` is `false`, the verification keeps running: `client.get(id, kind, maxWaitMs)` reads it without new checks or credits and can wait for it to finish.
 
 ## CLI
 
 ```bash
 npx @agentsverify/ai-sdk verify ana@example.com sales@example.org
 npx @agentsverify/ai-sdk verify --file emails.txt --json
+npx @agentsverify/ai-sdk get <id> --bulk --wait 120
 npx @agentsverify/ai-sdk credits
 ```
 
