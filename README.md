@@ -65,4 +65,4 @@ One credit per unique `valid`, `invalid` or `catch_all` result; `unknown` result
 
 ## Links
 
-[Documentation](https://docs.agentsverify.dev/quickstart) · [API reference](https://docs.agentsverify.dev/api-reference) · [MCP server](https://github.com/AgentsVerify/agentsverify-mcp) · [Benchmarks](https://agentsverify.dev/leaderboard) · [Catch-all benchmark](https://agentsverify.dev/catch-all-email-verification#benchmark) · [Support](mailto:support@agentsverify.dev)
+[Documentation](https://docs.agentsverify.dev/quickstart) · [API reference](https://docs.agentsverify.dev/api-reference) · [MCP server](https://github.com/AgentsVerify/agentsverify-mcp) · [Email verification benchmark](https://agentsverify.dev/leaderboard) · [Support](mailto:support@agentsverify.dev)
