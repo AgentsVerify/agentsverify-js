@@ -1,0 +1,25 @@
+{
+  "name": "@agentsverify/ai-sdk",
+  "version": "0.1.0",
+  "description": "Email verification tools for the Vercel AI SDK, plus a small CLI. Verify emails and lists, including catch-all addresses, with AgentsVerify.",
+  "keywords": ["ai-sdk", "ai", "tools", "email verification", "email validation", "catch-all", "agents"],
+  "homepage": "https://docs.agentsverify.dev/quickstart",
+  "repository": { "type": "git", "url": "git+https://github.com/AgentsVerify/agentsverify-js.git" },
+  "bugs": { "email": "support@agentsverify.dev" },
+  "license": "MIT",
+  "author": "AgentsVerify <support@agentsverify.dev>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" } },
+  "bin": { "agentsverify": "./dist/cli.js" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "peerDependencies": { "ai": ">=5", "zod": "^3.25.76 || ^4.1.8" },
+  "devDependencies": { "ai": "^7.0.184", "zod": "^4.6.7", "typescript": "^5.9.3", "@types/node": "^22.19.0" }
+}
