@@ -1,5 +1,7 @@
 # @agentsverify/ai-sdk
 
+[![npm](https://img.shields.io/npm/v/@agentsverify/ai-sdk)](https://www.npmjs.com/package/@agentsverify/ai-sdk)
+
 Email verification tools for the [Vercel AI SDK](https://ai-sdk.dev), plus a small CLI. Verify single addresses and lists, including addresses on catch-all domains and behind secure email gateways, without sending an email.
 
 Each address gets one result: `valid`, `invalid`, `catch_all` or `unknown`, with a `reason_code` and the `is_disposable`, `is_accept_all` and `is_role` properties.
